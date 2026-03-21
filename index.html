@@ -312,5 +312,27 @@ if (
 });
   };
 </script>
+  <script>
+window.onload = function() {
+
+  const nave = document.getElementById("nave");
+  const mensaje = document.getElementById("mensaje");
+
+  // 🔥 FORZADO PARA PRUEBA (siempre aparece)
+  nave.style.display = "block";
+
+  // 🚀 abrir mensaje
+  nave.onclick = function(e) {
+    e.stopPropagation();
+    mensaje.style.display = "block";
+  };
+
+  // ❌ cerrar mensaje al hacer click en cualquier lado
+  document.addEventListener("click", function() {
+    mensaje.style.display = "none";
+  });
+
+};
+</script>
 </body>
 </html>
