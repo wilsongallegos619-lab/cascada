@@ -40,14 +40,14 @@
    * Snoopy se posiciona en el borde superior de la luna, completamente visible
    */
   .stage {
-    position: relative;
-    z-index: 10;
-    width: 480px;
-    height: 480px;
-    /* Bajamos la luna: mostramos solo la mitad superior aprox */
-    margin-bottom: -40px;
-    overflow: visible;
-  }
+  position: relative;
+  z-index: 10;
+  width: 480px;
+  height: 480px;
+  margin-bottom: -120px;
+  overflow: visible;
+  top: 60px;
+}
 
   /* LUNA */
   .moon-img {
@@ -73,7 +73,7 @@
   */
   .snoopy-wrap {
     position: absolute;
-    top: -120px;
+    top: -100px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 20;
