@@ -11,36 +11,61 @@
 body{
   margin:0;
   overflow:hidden;
-  font-family:Arial, sans-serif;
-  background:black;
+  font-family:Arial;
 }
 
-/* VIDEO CASCADA */
-video{
+/* FONDO CASCADA REAL */
+.fondo{
   position:fixed;
+  width:100%;
+  height:100%;
+  background:url("cascada.jpg") center/cover no-repeat;
+}
+
+/* AGUA CAYENDO */
+.agua{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
   top:0;
-  left:0;
-  width:100%;
+  width:180px;
   height:100%;
-  object-fit:cover;
-  z-index:-2;
-  filter:brightness(.7) contrast(1.1);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,.5),
+      rgba(255,255,255,.1) 20px,
+      transparent 40px
+    );
+  filter:blur(2px);
+  animation: caer 0.5s linear infinite;
 }
 
-/* capa romántica */
-.overlay{
-  position:fixed;
+@keyframes caer{
+  from{background-position-y:0;}
+  to{background-position-y:60px;}
+}
+
+/* NIEBLA ABAJO */
+.niebla{
+  position:absolute;
+  bottom:0;
   width:100%;
-  height:100%;
-  background:linear-gradient(
-    transparent,
-    rgba(0,0,0,.3),
-    rgba(0,0,0,.6)
+  height:200px;
+  background:radial-gradient(
+    circle,
+    rgba(255,255,255,.5),
+    transparent 70%
   );
-  z-index:-1;
+  animation: humo 4s ease-in-out infinite;
 }
 
-/* titulo */
+@keyframes humo{
+  0%,100%{opacity:.5;}
+  50%{opacity:.9;}
+}
+
+/* TITULO */
 .titulo{
   position:absolute;
   top:40px;
@@ -51,16 +76,16 @@ video{
   text-shadow:0 0 20px white;
 }
 
-/* palabras cayendo */
+/* PALABRAS AGUA */
 .palabra{
   position:absolute;
   color:white;
   font-weight:bold;
   text-shadow:0 0 15px white;
-  animation: caer linear forwards;
+  animation: bajar linear forwards;
 }
 
-@keyframes caer{
+@keyframes bajar{
   from{
     transform:translateY(-50px);
     opacity:1;
@@ -76,12 +101,11 @@ video{
 
 <body>
 
-<!-- VIDEO REAL DE CASCADA -->
-<video autoplay muted loop playsinline>
-  <source src="https://cdn.coverr.co/videos/coverr-waterfall-in-the-forest-1560/1080p.mp4" type="video/mp4">
-</video>
+<div class="fondo"></div>
 
-<div class="overlay"></div>
+<div class="agua"></div>
+
+<div class="niebla"></div>
 
 <div class="titulo">Para usted mi amor 💛</div>
 
@@ -104,16 +128,16 @@ function crearPalabra(){
   p.innerText=
     palabras[Math.floor(Math.random()*palabras.length)];
 
-  p.style.left=Math.random()*100+"vw";
-  p.style.fontSize=(20+Math.random()*25)+"px";
-  p.style.animationDuration=(4+Math.random()*3)+"s";
+  p.style.left=(45+Math.random()*10)+"vw";
+  p.style.fontSize=(18+Math.random()*20)+"px";
+  p.style.animationDuration=(4+Math.random()*2)+"s";
 
   document.body.appendChild(p);
 
-  setTimeout(()=>p.remove(),7000);
+  setTimeout(()=>p.remove(),6000);
 }
 
-setInterval(crearPalabra,300);
+setInterval(crearPalabra,250);
 
 </script>
 
