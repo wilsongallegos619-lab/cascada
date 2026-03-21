@@ -133,6 +133,37 @@
     color:rgba(255,200,220,0.85); font-weight:600; letter-spacing:0.3px;
   }
   .c-next span { color:#ffb3c6; font-weight:700; }
+  #nave {
+  position: fixed;
+  top: 20%;
+  left: -300px;
+  font-size: 20px;
+  background: rgba(0,0,40,0.8);
+  padding: 15px 25px;
+  border-radius: 20px;
+  color: white;
+  z-index: 100;
+  animation: moverNave 6s linear forwards;
+  cursor: pointer;
+}
+
+@keyframes moverNave {
+  from { left: -300px; }
+  to { left: 110%; }
+}
+
+#mensaje {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,30,0.9);
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  z-index: 200;
+}
 </style>
 </head>
 <body>
@@ -215,6 +246,39 @@
   }
   update();
   setInterval(update,30000);
+  const hoy = new Date();
+
+const diaEspecial = new Date('2026-03-22T00:00:00');
+
+// Mostrar nave solo el 22
+if (
+  hoy.getDate() === diaEspecial.getDate() &&
+  hoy.getMonth() === diaEspecial.getMonth() &&
+  hoy.getFullYear() === diaEspecial.getFullYear()
+) {
+  const nave = document.getElementById("nave");
+  nave.style.display = "block";
+
+  // Al hacer click → mostrar mensaje
+  nave.addEventListener("click", () => {
+    document.getElementById("mensaje").style.display = "block";
+  });
+}
 </script>
+  <!-- 🚀 Nave sorpresa -->
+<div id="nave" style="display:none;">
+  🚀 Felices 5 mesesitos amor de mi vida ❤️
+</div>
+
+<!-- 💖 Mensaje oculto -->
+<div id="mensaje" style="display:none;">
+  <p>
+    Amor mío ❤️<br><br>
+    Hoy celebramos 5 meses de algo tan bonito que llegó a mi vida para cambiarlo todo.  
+    Gracias por cada sonrisa, cada momento y cada instante a tu lado.  
+    Eres lo más lindo que tengo y lo que más quiero cuidar. 💖<br><br>
+    Te amo muchísimo, hoy y siempre ✨
+  </p>
+</div>
 </body>
 </html>
