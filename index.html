@@ -279,5 +279,16 @@ if (
     Te amo muchísimo, hoy y siempre ✨
   </p>
 </div>
+  <script>
+  // Mostrar nave SIEMPRE (solo prueba)
+  window.onload = function() {
+    const nave = document.getElementById("nave");
+    nave.style.display = "block";
+
+    nave.onclick = function() {
+      document.getElementById("mensaje").style.display = "block";
+    };
+  };
+</script>
 </body>
 </html>
