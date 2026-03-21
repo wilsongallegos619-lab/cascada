@@ -51,7 +51,7 @@
 
   /* LUNA */
   .moon-img {
-    width: 480px;
+    width: 300px;
     height: 480px;
     border-radius: 50%;
     object-fit: cover;
@@ -84,7 +84,7 @@
     50%     { transform: translateX(-50%) translateY(-11px); }
   }
   .snoopy-img {
-    width: 165px;
+    width: 140px;
     height: auto;
     display: block;
     filter: drop-shadow(0 6px 22px rgba(0,0,0,0.55));
@@ -291,8 +291,13 @@ if (
   const hoy = new Date();
   const nave = document.getElementById("nave");
 
-  if (true) {
-    nave.style.display = "block";
+  if (
+    hoy.getDate() === 22 &&
+    hoy.getMonth() === 2 &&
+    hoy.getFullYear() === 2026
+) {
+
+  nave.style.display = "block";
 
     nave.onclick = function(e) {
       e.stopPropagation();
