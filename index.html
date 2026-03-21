@@ -136,15 +136,21 @@
   #nave {
   position: fixed;
   top: 20%;
-  left: -300px;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 20px;
   background: rgba(0,0,40,0.8);
   padding: 15px 25px;
   border-radius: 20px;
   color: white;
   z-index: 100;
-  animation: moverNave 6s linear forwards;
   cursor: pointer;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
 }
 
 @keyframes moverNave {
@@ -282,12 +288,32 @@ if (
   <script>
   // Mostrar nave SIEMPRE (solo prueba)
   window.onload = function() {
-    const nave = document.getElementById("nave");
+  const hoy = new Date();
+  const nave = document.getElementById("nave");
+
+  if (
+    hoy.getDate() === 22 &&
+    hoy.getMonth() === 2 && // marzo
+    hoy.getFullYear() === 2026
+  ) {
     nave.style.display = "block";
 
-    nave.onclick = function() {
+    nave.onclick = function(e) {
+      e.stopPropagation();
       document.getElementById("mensaje").style.display = "block";
     };
+
+    document.addEventListener("click", function() {
+      document.getElementById("mensaje").style.display = "none";
+    });
+
+  } else {
+    nave.style.display = "none";
+  }
+};
+    document.addEventListener("click", function() {
+  document.getElementById("mensaje").style.display = "none";
+});
   };
 </script>
 </body>
