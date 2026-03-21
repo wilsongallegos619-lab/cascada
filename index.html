@@ -51,15 +51,16 @@
 
   /* LUNA */
   .moon-img {
-    width: 480px;
-    height: 480px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-    position: relative;
-    z-index: 10;
-    animation: moonGlow 4s ease-in-out infinite alternate;
-  }
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  top: 60px;
+  z-index: 10;
+  animation: moonGlow 4s ease-in-out infinite alternate;
+}
   @keyframes moonGlow {
     from { filter:drop-shadow(0 0 55px rgba(180,200,255,0.55)) drop-shadow(0 0 22px rgba(140,160,255,0.4)); }
     to   { filter:drop-shadow(0 0 95px rgba(200,220,255,0.85)) drop-shadow(0 0 48px rgba(160,185,255,0.65)); }
