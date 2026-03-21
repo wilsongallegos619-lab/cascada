@@ -51,7 +51,7 @@
 
   /* LUNA */
   .moon-img {
-    width: 300px;
+    width: 480px;
     height: 480px;
     border-radius: 50%;
     object-fit: cover;
@@ -84,7 +84,7 @@
     50%     { transform: translateX(-50%) translateY(-11px); }
   }
   .snoopy-img {
-    width: 140px;
+    width: 165px;
     height: auto;
     display: block;
     filter: drop-shadow(0 6px 22px rgba(0,0,0,0.55));
@@ -291,13 +291,8 @@ if (
   const hoy = new Date();
   const nave = document.getElementById("nave");
 
-  if (
-    hoy.getDate() === 22 &&
-    hoy.getMonth() === 2 &&
-    hoy.getFullYear() === 2026
-) {
-
-  nave.style.display = "block";
+  if (true) {
+    nave.style.display = "block";
 
     nave.onclick = function(e) {
       e.stopPropagation();
@@ -316,28 +311,6 @@ if (
   document.getElementById("mensaje").style.display = "none";
 });
   };
-</script>
-  <script>
-window.onload = function() {
-
-  const nave = document.getElementById("nave");
-  const mensaje = document.getElementById("mensaje");
-
-  // 🔥 FORZADO PARA PRUEBA (siempre aparece)
-  nave.style.display = "block";
-
-  // 🚀 abrir mensaje
-  nave.onclick = function(e) {
-    e.stopPropagation();
-    mensaje.style.display = "block";
-  };
-
-  // ❌ cerrar mensaje al hacer click en cualquier lado
-  document.addEventListener("click", function() {
-    mensaje.style.display = "none";
-  });
-
-};
 </script>
 </body>
 </html>
